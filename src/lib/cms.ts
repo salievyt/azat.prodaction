@@ -143,16 +143,23 @@ function merge(data: Json): Content {
 export async function getContent(): Promise<Content> {
   "use cache";
   cacheTag("cms");
-  cacheLife("hours");
 
+  // The static fallback is only cached briefly, so real content shows up soon
+  // after the CMS becomes reachable.
   const base = process.env.CMS_URL;
-  if (!base) return fallback;
+  if (!base) {
+    cacheLife("minutes");
+    return fallback;
+  }
   try {
     const res = await fetch(`${base.replace(/\/$/, "")}/api/content/`, { signal: AbortSignal.timeout(4000) });
     if (!res.ok) throw new Error(`CMS responded ${res.status}`);
-    return merge(await res.json());
+    const content = merge(await res.json());
+    cacheLife("hours");
+    return content;
   } catch (err) {
     console.warn("[cms] using static fallback:", (err as Error).message);
+    cacheLife("minutes");
     return fallback;
   }
 }

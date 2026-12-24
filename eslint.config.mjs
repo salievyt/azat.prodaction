@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Django app: virtualenv and collected static files are not ours to lint.
+    "backend/**",
   ]),
 ]);
 

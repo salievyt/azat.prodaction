@@ -104,6 +104,8 @@ def booking(request):
         d = json.loads(request.body)
     except (ValueError, TypeError):
         return JsonResponse({"error": "invalid json"}, status=400)
+    if not isinstance(d, dict):
+        return JsonResponse({"error": "invalid json"}, status=400)
 
     get = lambda k, n: str(d.get(k, "")).strip()[:n]  # noqa: E731
     name, phone, ptype = get("name", 120), get("phone", 40), get("type", 80)
