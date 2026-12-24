@@ -1,26 +1,216 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #080808;
+  --color-coal: #111111;
+  --color-line: #1f1f1f;
+  --color-rec: #e50914;
+  --color-paper: #f5f5f5;
+  --color-mute: #858585;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --gutter: clamp(1rem, 3.2vw, 2.75rem);
+  --header-h: 4.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Lenis handles smooth scrolling; native smooth only when Lenis is off. */
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis) {
+    scroll-behavior: auto;
   }
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "tnum" 0;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-rec);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rec);
+  outline-offset: 3px;
+}
+
+/* ── Typography ─────────────────────────────────────────── */
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 42%;
+  font-variation-settings: "opsz" 144;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.92;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility gutter {
+  padding-inline: var(--gutter);
+}
+
+/* ── Film grain ─────────────────────────────────────────── */
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(6) infinite;
+  will-change: transform;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-4%, 3%); }
+  33% { transform: translate(3%, -5%); }
+  50% { transform: translate(-6%, -2%); }
+  67% { transform: translate(5%, 4%); }
+  83% { transform: translate(-2%, 6%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── REC dot ────────────────────────────────────────────── */
+
+.rec-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-rec);
+  box-shadow: 0 0 12px 1px rgb(229 9 20 / 0.65);
+  animation: rec-blink 1.4s steps(1, end) infinite;
+}
+
+@keyframes rec-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.12; }
+}
+
+/* ── Marquee ────────────────────────────────────────────── */
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+}
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ── Viewfinder corner brackets ─────────────────────────── */
+
+.corners {
+  --c: 14px;
+  --w: 1px;
+  --col: currentColor;
+  background:
+    linear-gradient(var(--col), var(--col)) top left / var(--c) var(--w),
+    linear-gradient(var(--col), var(--col)) top left / var(--w) var(--c),
+    linear-gradient(var(--col), var(--col)) top right / var(--c) var(--w),
+    linear-gradient(var(--col), var(--col)) top right / var(--w) var(--c),
+    linear-gradient(var(--col), var(--col)) bottom left / var(--c) var(--w),
+    linear-gradient(var(--col), var(--col)) bottom left / var(--w) var(--c),
+    linear-gradient(var(--col), var(--col)) bottom right / var(--c) var(--w),
+    linear-gradient(var(--col), var(--col)) bottom right / var(--w) var(--c);
+  background-repeat: no-repeat;
+}
+
+/* ── Form controls ──────────────────────────────────────── */
+
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #2a2a2a;
+  border-radius: 0;
+  padding: 0.85rem 0 0.75rem;
+  color: var(--color-paper);
+  font-size: 1.0625rem;
+  transition: border-color 0.3s var(--ease-out-expo);
+  appearance: none;
+}
+.field::placeholder {
+  color: #4a4a4a;
+}
+.field:hover {
+  border-color: #444;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-paper);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-rec);
+}
+.field::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.5;
+  cursor: pointer;
+}
+select.field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23858585' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.25rem center;
+  padding-right: 2rem;
+}
+select.field option {
+  background: var(--color-coal);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .marquee-track,
+  .rec-dot {
+    animation: none;
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
