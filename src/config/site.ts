@@ -23,8 +23,8 @@ export const site = {
    */
   logo: null as string | null,
 
-  /** SEO — PLACEHOLDER: replace with the production domain. */
-  url: "https://azat.productions",
+  /** Public address, used for canonical links, Open Graph and the sitemap. */
+  url: process.env.SITE_URL || "https://azat.bsc.kg",
   description:
     "AZAT.PRODUCTIONS — кинематографичный видеопродакшн: съёмка мероприятий, свадеб, рекламы, брендовых фильмов и Рилс, профессиональный монтаж и цветокоррекция. Видеограф и монтажёр Азат.",
   keywords: [

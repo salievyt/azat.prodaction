@@ -11,6 +11,8 @@ const cms = (() => {
 const isLocal = ["localhost", "127.0.0.1"].includes(cms.hostname);
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle for the Docker image.
+  output: process.env.DOCKER_BUILD ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   images: {

@@ -47,11 +47,22 @@ npm run dev                                   # site: http://localhost:3000
 | Оборудование | Equipment list in About |
 | Настройки сайта | Brand, SEO, hero video/posters, contacts, About text, colour-grade images |
 
+## Deploy
+
+```bash
+DEPLOY_HOST=user@host PROXY_NETWORK=<network of the server's reverse proxy> deploy/deploy.sh
+```
+
+Images are built locally for `linux/amd64` and sent over SSH; secrets are generated on the
+server in `~/azat/.env`. The server's reverse proxy must terminate TLS for the domain and
+forward to `azat-proxy:80`. Create the admin account once:
+
+```bash
+ssh -t user@host 'cd ~/azat && docker compose exec azat-cms python manage.py createsuperuser'
+```
+
 ## Production notes
 
-- Set real secrets in `backend/.env` and `.env.local` (`DJANGO_SECRET_KEY`, `REVALIDATE_SECRET`,
-  `BOOKING_API_KEY`), `DJANGO_DEBUG=0`, proper `DJANGO_ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS`.
-- Serve `backend/media/` and `backend/staticfiles/` with nginx (or S3/CDN) — Django only serves
-  media in DEBUG. Set `PUBLIC_MEDIA_BASE` / `CMS_MEDIA_URL` to that public host.
-- Run Django with gunicorn; use PostgreSQL instead of SQLite if several people edit content.
+- Django refuses to start without `DJANGO_SECRET_KEY` unless `DJANGO_DEBUG=1`.
+- SQLite and uploads live in the `azat_data` and `azat_media` Docker volumes — back them up.
 - Videos: H.264 MP4 with `+faststart`, 720p–1080p; keep hover previews short and silent.
