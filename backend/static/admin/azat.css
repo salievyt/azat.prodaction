@@ -1,0 +1,40 @@
+/* AZAT.PRODUCTIONS — RED FRAME admin skin on top of Jazzmin/darkly */
+:root { --azat-ink:#080808; --azat-coal:#111; --azat-line:#222; --azat-red:#E50914; --azat-paper:#F5F5F5; --azat-mute:#858585; }
+body, .content-wrapper, .main-footer { background: var(--azat-ink) !important; color: var(--azat-paper); }
+.main-header.navbar, .main-sidebar, .brand-link { background: var(--azat-coal) !important; border-color: var(--azat-line) !important; }
+.brand-link .brand-text { font-weight: 800 !important; letter-spacing: .02em; }
+@keyframes rec { 0%,60%{opacity:1} 61%,100%{opacity:.15} }
+.card, .card-body, .modal-content, .dropdown-menu, .table, .list-group-item { background: var(--azat-coal) !important; border-color: var(--azat-line) !important; border-radius: 2px !important; }
+.card { box-shadow: none !important; }
+.card-header { border-color: var(--azat-line) !important; }
+.table td, .table th { border-color: var(--azat-line) !important; vertical-align: middle; }
+.table-striped tbody tr:nth-of-type(odd) { background: rgba(255,255,255,.015) !important; }
+.form-control, .select2-container--default .select2-selection--single, .custom-select, textarea, input[type=text], input[type=number], input[type=email], input[type=date], input[type=url] {
+  background: var(--azat-ink) !important; border-color: #2a2a2a !important; color: var(--azat-paper) !important; border-radius: 2px !important; }
+.form-control:focus { border-color: var(--azat-red) !important; box-shadow: 0 0 0 .15rem rgba(229,9,20,.25) !important; }
+.btn { border-radius: 2px !important; letter-spacing: .04em; }
+.btn-danger, .btn-primary { background: var(--azat-red) !important; border-color: var(--azat-red) !important; }
+a, .page-link { color: #ff4d55; } a:hover { color: var(--azat-paper); }
+.nav-sidebar .nav-link.active, .nav-pills .nav-link.active { background: var(--azat-red) !important; color: #fff !important; }
+.nav-tabs .nav-link.active { background: var(--azat-coal) !important; border-color: var(--azat-line) var(--azat-line) var(--azat-coal) !important; color: var(--azat-paper) !important; border-top: 2px solid var(--azat-red) !important; }
+.nav-tabs { border-color: var(--azat-line) !important; }
+.content-header h1, h1, h2, h3 { font-weight: 800; letter-spacing: -.01em; }
+.help-block, .help, .text-muted, small { color: var(--azat-mute) !important; }
+.login-page { background: var(--azat-ink) !important; }
+.login-box .card { border-top: 2px solid var(--azat-red) !important; }
+.login-logo, .login-box-msg { color: var(--azat-paper) !important; }
+.badge-danger, .bg-danger { background: var(--azat-red) !important; }
+.brand-link .brand-image { border-radius: 2px !important; box-shadow: none !important; }
+.login-logo img { width: 72px !important; height: 72px !important; border-radius: 2px !important; background: transparent !important; }
+
+/* Jazzmin 3 / AdminLTE 4 layout */
+body, .app-main, .app-content, .app-content-header, .bg-body-tertiary { background: var(--azat-ink) !important; }
+.app-sidebar, .sidebar-brand, .app-header, .bg-body-secondary, .app-footer { background: var(--azat-coal) !important; border-color: var(--azat-line) !important; }
+.brand-link .brand-text { font-size: 1rem !important; font-weight: 800 !important; letter-spacing: .01em; }
+.brand-image { opacity: 1 !important; }
+.sidebar-menu .nav-link.active { background: var(--azat-red) !important; color: #fff !important; }
+.sidebar-menu .nav-link:hover:not(.active) { background: rgba(255,255,255,.04) !important; }
+.btn-success { background: var(--azat-red) !important; border-color: var(--azat-red) !important; color: #fff !important; }
+.btn-success:hover, .btn-danger:hover { filter: brightness(1.1); }
+.vTextField, .vURLField, .vIntegerField, .vBigIntegerField, input[type=email], textarea.vLargeTextField { width: 100% !important; max-width: 720px; }
+textarea.vLargeTextField { min-height: 9rem; }
